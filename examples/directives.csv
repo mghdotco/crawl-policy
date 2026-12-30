@@ -1,0 +1,3 @@
+url,source,content
+https://example.com/private-draft/,meta,"noindex, nofollow"
+https://example.com/secret/page/,x-robots-tag,"googlebot: noindex, noarchive"

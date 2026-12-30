@@ -1,0 +1,41 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  ci:
+    name: Rust fmt, clippy, test, build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Check formatting
+        run: cargo fmt --check
+
+      - name: Clippy
+        run: cargo clippy --all-targets -- -D warnings
+
+      - name: Test
+        run: cargo test --verbose
+
+      - name: Build release
+        run: cargo build --release
+
+      - name: Smoke test CLI
+        run: |
+          ./target/release/crawl-policy version
+          ./target/release/crawl-policy bots --format text > /dev/null
+          ./target/release/crawl-policy audit --robots examples/healthy-robots.txt --sitemap examples/healthy-sitemap.xml --strict
+          ./target/release/crawl-policy audit --robots examples/broken-robots.txt --sitemap examples/broken-sitemap.xml --directives examples/directives.csv --format sarif > /dev/null || test $? -eq 1
+          ./target/release/crawl-policy audit --robots examples/broken-robots.txt --sitemap examples/broken-sitemap.xml --directives examples/directives.csv --format html --output /tmp/report.html || test $? -eq 1
+          ./target/release/crawl-policy diff --base-robots examples/healthy-robots.txt --head-robots examples/broken-robots.txt --fail-on-regression || test $? -eq 1
+          ./target/release/crawl-policy preset block-training-allow-search --sitemap-url https://example.com/sitemap.xml > /dev/null

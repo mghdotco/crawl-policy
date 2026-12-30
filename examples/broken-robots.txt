@@ -1,0 +1,23 @@
+# Intentionally misconfigured robots.txt for demo/testing
+Allow: /orphan/
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Disallow: /
+
+User-agent: Googlebot
+Crawl-delay: 5
+Allow: /public/
+Disallow: /public/
+Disallow: /admin/
+Disallow: /secret/
+
+User-agent: Googlebot
+Disallow: /duplicate-group/
+
+User-agent: *
+Disallow: /
+Host: example.com
+Sitemap: http://example.com/old-sitemap.xml

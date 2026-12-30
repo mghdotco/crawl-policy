@@ -1,0 +1,23 @@
+[package]
+name = "crawl-policy"
+version = "1.0.0"
+edition = "2021"
+rust-version = "1.74"
+description = "Zero-dependency Rust RFC 9309 robots.txt, XML sitemap, AI-crawler (GEO/AEO), and meta-robots cross-layer policy auditor, simulator, CI diff gate, HTML matrix report, and SARIF v2.1.0 exporter."
+license = "MIT"
+authors = ["MGH.CO <https://mghdotco.ir>"]
+homepage = "https://mghdotco.ir"
+repository = "https://github.com/mghdotco/crawl-policy"
+documentation = "https://github.com/mghdotco/crawl-policy#readme"
+keywords = ["robots-txt", "sitemap", "seo", "geo", "ai-crawler"]
+categories = ["command-line-utilities", "web-programming", "development-tools"]
+
+[dependencies]
+
+[[bin]]
+name = "crawl-policy"
+path = "src/main.rs"
+
+[lib]
+name = "crawl_policy"
+path = "src/lib.rs"

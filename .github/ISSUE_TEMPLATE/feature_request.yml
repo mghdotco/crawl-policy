@@ -1,0 +1,14 @@
+name: Feature Request
+description: Propose a new crawler token, validation rule, preset, or output format
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: summary
+    attributes:
+      label: Proposal Summary
+    validations:
+      required: true
+  - type: textarea
+    id: ref
+    attributes:
+      label: Specification / Crawler Documentation Link

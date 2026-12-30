@@ -1,0 +1,23 @@
+name: Bug Report
+description: Report a parsing discrepancy, false positive/negative, or CLI crash
+labels: ["bug"]
+body:
+  - type: textarea
+    id: input
+    attributes:
+      label: Minimal Input (robots.txt / sitemap.xml / directives.csv)
+    validations:
+      required: true
+  - type: input
+    id: cmd
+    attributes:
+      label: Command Executed
+      placeholder: "crawl-policy audit --robots robots.txt --sitemap sitemap.xml"
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Expected vs Actual Behavior
+    validations:
+      required: true
